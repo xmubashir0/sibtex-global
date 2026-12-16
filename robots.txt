@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xmubashir0.github.io/sibtex-global/sitemap.xml
