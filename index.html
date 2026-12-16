@@ -232,6 +232,38 @@ footer{border-top:1px solid var(--line);background:#090c11;padding:3.2rem 0 2.2r
 @keyframes craftRun{to{left:100%}}
 .craft-text{display:flex;align-items:center;gap:.4rem;margin-top:.7rem;font-family:"Marcellus",Georgia,serif;font-size:clamp(1.08rem,2.4vw,1.42rem);letter-spacing:.04em;color:var(--gold2);min-height:1.55em;white-space:nowrap}
 .craft-caret{flex:none;width:2px;height:1.05em;background:var(--gold2);box-shadow:0 0 12px rgba(230,201,138,.7);animation:caretBlink .85s steps(1) infinite}
+/* CEO nameplate: 3D gold plate tucked at the side of the blueprint design */
+.ceo-row{display:flex;justify-content:flex-end;width:min(560px,100%);margin:-.55rem 0 1.25rem;perspective:720px}
+.ceo-plate{position:relative;display:inline-flex;align-items:center;gap:.85rem;max-width:100%;padding:.62rem 1.25rem .62rem .62rem;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(145deg,#202836,#0d1119 55%,#161c28);
+  border:1px solid rgba(230,201,138,.6);
+  box-shadow:inset 0 1px 0 rgba(255,243,214,.28),inset 0 -2px 6px rgba(0,0,0,.55),0 5px 0 rgba(146,110,52,.85),0 22px 38px rgba(0,0,0,.55);
+  transform:rotateY(-9deg) rotateX(4deg);transform-style:preserve-3d;
+  animation:ceoFloat 5.5s ease-in-out infinite}
+.ceo-plate::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,243,214,.22) 48%,transparent 64%);
+  transform:translateX(-130%);animation:ceoShine 4.6s ease-in-out infinite}
+@keyframes ceoFloat{0%,100%{transform:rotateY(-9deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(-6deg) rotateX(2deg) translateY(-4px)}}
+@keyframes ceoShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.ceo-mono{position:relative;z-index:2;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-family:"Marcellus",Georgia,serif;font-size:1.02rem;letter-spacing:.06em;color:#241a05;
+  background:radial-gradient(circle at 32% 26%,#fff3d6,var(--gold2) 42%,var(--gold) 78%,#9a7a35);
+  border:1px solid rgba(255,243,214,.7);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.65),inset 0 -3px 6px rgba(90,64,18,.55),0 6px 14px rgba(0,0,0,.5)}
+.ceo-text{position:relative;z-index:2;display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.ceo-role{display:flex;align-items:center;gap:.55rem;font-size:.68rem;font-weight:800;letter-spacing:.42em;color:var(--gold)}
+.ceo-role::after{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.ceo-name{font-family:"Marcellus",Georgia,serif;font-size:1.34rem;letter-spacing:.045em;white-space:nowrap;color:var(--gold2);
+  background:linear-gradient(100deg,#fff3d6,var(--gold2) 38%,var(--gold) 72%,#f3dfae);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+@media(max-width:600px){
+  .ceo-row{margin:-.35rem 0 1.1rem}
+  .ceo-plate{gap:.7rem;padding:.55rem 1rem .55rem .55rem;border-radius:14px}
+  .ceo-mono{width:40px;height:40px;font-size:.92rem}
+  .ceo-name{font-size:1.16rem}
+  .ceo-role{font-size:.62rem;letter-spacing:.36em}
+}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .foot-logo{width:212px;height:195px;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block}
 .hero .tagline{font-family:"Marcellus",Georgia,serif;font-style:italic;color:var(--gold2);font-size:clamp(1.55rem,3.6vw,2.3rem);letter-spacing:.03em;margin:.1rem 0 .9rem}
@@ -347,7 +379,8 @@ footer{border-top:1px solid var(--line);background:#090c11;padding:3.2rem 0 2.2r
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .marquee-track,.float-badge,.tour-open .open-pill,.craft-track i,.craft-caret{animation:none}
+  .marquee-track,.float-badge,.tour-open .open-pill,.craft-track i,.craft-caret,.ceo-plate,.ceo-plate::after{animation:none}
+  .ceo-plate{transform:none}
   .craft-draw{animation:none;stroke-dashoffset:0}
   .craft-track i{display:none}
   .hero-after{opacity:1!important;transform:none!important}
@@ -417,6 +450,12 @@ window.__typeFallback=setTimeout(function(){
         </svg>
         <div class="craft-track" aria-hidden="true"><i></i></div>
         <p class="craft-text" aria-hidden="true"><span id="craftText">We build homes that last.</span><span class="craft-caret"></span></p>
+      </div>
+      <div class="ceo-row">
+        <p class="ceo-plate" aria-label="CEO — Sibte Hussain">
+          <span class="ceo-mono" aria-hidden="true">SH</span>
+          <span class="ceo-text" aria-hidden="true"><span class="ceo-role">CEO</span><span class="ceo-name">Sibte Hussain</span></span>
+        </p>
       </div>
       <span class="eyebrow">SIBTEX GLOBAL (PRIVATE) LIMITED · Multan, Pakistan</span>
       <h1 class="type-name" id="typeName" aria-label="SIBTEX GLOBAL"><span class="type-line" data-text="SIBTEX" aria-hidden="true">SIBTEX</span><br><span class="type-line gold" data-text="GLOBAL" aria-hidden="true">GLOBAL</span></h1>
